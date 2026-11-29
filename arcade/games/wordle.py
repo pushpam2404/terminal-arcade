@@ -183,7 +183,7 @@ def format_keyboard(alphabet_status: dict[str, str]) -> str:
             elif st == STATUS_PRESENT:
                 styled_row.append(art.yellow(art.bold(char)))
             elif st == STATUS_ABSENT:
-                styled_row.append(art.dim("·"))
+                styled_row.append(art.dim("."))
             else:
                 styled_row.append(char)
         formatted_rows.append(" ".join(styled_row))
