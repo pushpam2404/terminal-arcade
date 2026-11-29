@@ -6,15 +6,15 @@ provides NAME, DESCRIPTION, and a play() function returning a score.
 
 from __future__ import annotations
 
-import random
 import importlib
 import pkgutil
+import random
 import sys
 from pathlib import Path
 from types import ModuleType
 
-from arcade import __version__, art, scoreboard
 import arcade.games
+from arcade import __version__, art, scoreboard
 from arcade.input_utils import ask, ask_int, confirm, pause, read_key
 
 CANONICAL_ORDER = [
@@ -105,7 +105,8 @@ def show_menu(scores_path: Path | None = None) -> None:
     count = len(scores)
     score_suffix = f" ({count} played)" if count > 0 else ""
 
-    print()
+    if len(GAMES) < 10:
+        print()
     print("  S. Surprise me")
     print(f"  H. High scores{score_suffix}")
     print("  T. Statistics")
