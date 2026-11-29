@@ -61,3 +61,20 @@ def test_cli_clear_scores_flag():
     proc = run_cli("--clear-scores", "--yes")
     assert proc.returncode == 0
     assert "cleared" in proc.stdout.lower()
+
+
+def test_cli_stats_flag():
+    proc = run_cli("--stats")
+    assert proc.returncode == 0
+    assert "statistics summary" in proc.stdout.lower()
+
+    proc_game = run_cli("--stats", "Guess the Number")
+    assert proc_game.returncode == 0
+    assert "games played:" in proc_game.stdout.lower()
+
+
+def test_cli_recent_flag():
+    proc = run_cli("--recent")
+    assert proc.returncode == 0
+    # Either lists recent games or says none recorded
+    assert "recent" in proc.stdout.lower() or "no games" in proc.stdout.lower()

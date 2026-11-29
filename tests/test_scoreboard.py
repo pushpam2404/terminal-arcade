@@ -418,6 +418,18 @@ def test_clear_scores_json(tmp_path):
     assert len(scoreboard.load_scores(target)) == 0
 
 
+def test_recent_scores(tmp_path):
+    target = tmp_path / "scores.json"
+    scoreboard.save_score("guess", "Asha", 50, path=target)
+    scoreboard.save_score("hangman", "Bob", 70, path=target)
+    scoreboard.save_score("nim", "Charlie", 90, path=target)
+
+    recents = scoreboard.recent_scores(limit=2, path=target)
+    assert len(recents) == 2
+    assert recents[0]["player"] == "Charlie"
+    assert recents[1]["player"] == "Bob"
+
+
 def test_clear_scores_sqlite(tmp_path, monkeypatch):
     monkeypatch.setenv("ARCADE_STORAGE", "sqlite")
     target = tmp_path / "scores.db"
@@ -428,6 +440,18 @@ def test_clear_scores_sqlite(tmp_path, monkeypatch):
     removed = scoreboard.clear_scores(path=target)
     assert removed == 2
     assert len(scoreboard.load_scores(target)) == 0
+
+
+def test_recent_scores(tmp_path):
+    target = tmp_path / "scores.json"
+    scoreboard.save_score("guess", "Asha", 50, path=target)
+    scoreboard.save_score("hangman", "Bob", 70, path=target)
+    scoreboard.save_score("nim", "Charlie", 90, path=target)
+
+    recents = scoreboard.recent_scores(limit=2, path=target)
+    assert len(recents) == 2
+    assert recents[0]["player"] == "Charlie"
+    assert recents[1]["player"] == "Bob"
 
 
 

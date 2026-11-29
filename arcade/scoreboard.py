@@ -310,6 +310,23 @@ def top_scores(
     return ranked[:limit]
 
 
+def recent_scores(
+    limit: int = 5,
+    path: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Return the most recently recorded scores, newest first.
+
+    Args:
+        limit: Maximum number of entries to return.
+        path: Custom storage path.
+
+    Returns:
+        List of score entries in reverse chronological order.
+    """
+    scores = load_scores(path)
+    return list(reversed(scores))[:limit]
+
+
 def scores_for_player(
     player: str,
     path: Path | None = None,
