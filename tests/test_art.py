@@ -86,6 +86,10 @@ def test_all_game_banners_are_under_60_characters_wide():
         art.EIGHTBALL_BANNER,
         art.SCRAMBLE_BANNER,
         art.RPSLS_BANNER,
+        art.BLACKJACK_BANNER,
+        art.MASTERMIND_BANNER,
+        art.CONNECTFOUR_BANNER,
+        art.ARCADE_COMPACT_BANNER,
     ]
     for b in banners:
         assert isinstance(b, str)

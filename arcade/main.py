@@ -95,7 +95,8 @@ def show_menu(scores_path: Path | None = None) -> None:
     Args:
         scores_path: Optional custom path to scores storage. Defaults to None.
     """
-    print(art.fit(art.ARCADE_BANNER, fallback_title="Terminal Arcade").strip("\r\n"))
+    banner_art = art.ARCADE_BANNER if len(GAMES) <= 11 else art.ARCADE_COMPACT_BANNER
+    print(art.fit(banner_art, fallback_title="Terminal Arcade").strip("\r\n"))
     if len(GAMES) <= 10:
         print(art.dim(f"  v{__version__}  ·  github-community-gitam"))
 
