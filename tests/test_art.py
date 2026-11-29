@@ -89,6 +89,7 @@ def test_all_game_banners_are_under_60_characters_wide():
         art.BLACKJACK_BANNER,
         art.MASTERMIND_BANNER,
         art.CONNECTFOUR_BANNER,
+        art.WORDLE_BANNER,
         art.ARCADE_COMPACT_BANNER,
     ]
     for b in banners:
