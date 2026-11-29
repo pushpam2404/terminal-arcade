@@ -100,8 +100,24 @@ def show_menu(scores_path: Path | None = None) -> None:
     if len(GAMES) <= 10:
         print(art.dim(f"  v{__version__}  ·  github-community-gitam"))
 
-    for number, game in enumerate(GAMES, start=1):
-        print(f"  {number}. {art.bold(game.NAME)} - {art.dim(game.DESCRIPTION)}")
+    if len(GAMES) <= 12:
+        for number, game in enumerate(GAMES, start=1):
+            print(f"  {number}. {art.bold(game.NAME)} - {art.dim(game.DESCRIPTION)}")
+    else:
+        # Two-column layout when more than 12 games are present to keep menu height <= 24 rows
+        half = (len(GAMES) + 1) // 2
+        for i in range(half):
+            left_num = i + 1
+            left_game = GAMES[i]
+            left_plain = f"  {left_num:2d}. {left_game.NAME}"
+            left_styled = f"  {left_num:2d}. {art.bold(left_game.NAME)}"
+            pad = max(2, 34 - len(left_plain))
+            line = f"{left_styled}{' ' * pad}"
+            if i + half < len(GAMES):
+                right_num = i + half + 1
+                right_game = GAMES[i + half]
+                line += f"{right_num:2d}. {art.bold(right_game.NAME)}"
+            print(line)
 
     scores = scoreboard.load_scores(scores_path)
     count = len(scores)

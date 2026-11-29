@@ -158,6 +158,23 @@ def test_menu_fits_in_24_rows(capsys):
     assert len(lines) <= 24
 
 
+def test_menu_two_column_layout_for_many_games(capsys, monkeypatch):
+    class DummyGame:
+        def __init__(self, name):
+            self.NAME = name
+            self.DESCRIPTION = f"Desc for {name}"
+            self.play = lambda: 0
+
+    fake_games = [DummyGame(f"Game {i}") for i in range(1, 21)]
+    monkeypatch.setattr(main, "GAMES", fake_games)
+    main.show_menu()
+    output = capsys.readouterr().out
+    lines = output.strip().splitlines()
+    assert len(lines) <= 24
+    # Ensure two columns are present in game rows
+    assert any("Game 1" in line and "Game 11" in line for line in lines)
+
+
 def test_the_menu_offers_statistics(capsys):
     main.show_menu()
     output = capsys.readouterr().out
