@@ -255,6 +255,7 @@ def test_discover_games_order_is_deterministic():
 
 def test_run_game_remembers_player_and_defaults_on_enter(tmp_path, monkeypatch):
     from types import SimpleNamespace
+
     from arcade import scoreboard
 
     scores_path = tmp_path / "scores.json"

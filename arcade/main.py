@@ -6,15 +6,15 @@ provides NAME, DESCRIPTION, and a play() function returning a score.
 
 from __future__ import annotations
 
-import random
 import importlib
 import pkgutil
+import random
 import sys
 from pathlib import Path
 from types import ModuleType
 
-from arcade import __version__, art, scoreboard
 import arcade.games
+from arcade import __version__, art, scoreboard
 from arcade.input_utils import ask, ask_int, confirm, pause, read_key
 
 CANONICAL_ORDER = [
