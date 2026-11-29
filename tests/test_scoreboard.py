@@ -407,5 +407,28 @@ def test_scores_for_player_with_sqlite_backend(tmp_path, monkeypatch):
     assert scores[1]["score"] == 40
 
 
+def test_clear_scores_json(tmp_path):
+    target = tmp_path / "scores.json"
+    scoreboard.save_score("guess", "Asha", 50, path=target)
+    scoreboard.save_score("hangman", "Bob", 70, path=target)
+    assert len(scoreboard.load_scores(target)) == 2
+
+    removed = scoreboard.clear_scores(path=target)
+    assert removed == 2
+    assert len(scoreboard.load_scores(target)) == 0
+
+
+def test_clear_scores_sqlite(tmp_path, monkeypatch):
+    monkeypatch.setenv("ARCADE_STORAGE", "sqlite")
+    target = tmp_path / "scores.db"
+    scoreboard.save_score("guess", "Asha", 50, path=target)
+    scoreboard.save_score("hangman", "Bob", 70, path=target)
+    assert len(scoreboard.load_scores(target)) == 2
+
+    removed = scoreboard.clear_scores(path=target)
+    assert removed == 2
+    assert len(scoreboard.load_scores(target)) == 0
+
+
 
 

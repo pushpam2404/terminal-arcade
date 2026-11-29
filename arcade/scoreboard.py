@@ -564,3 +564,32 @@ def export_scores_json(target_path: Path | str, scores_path: Path | None = None)
     with open(dest, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
     return len(scores)
+
+
+def clear_scores(path: Path | None = None) -> int:
+    """Clear all recorded scores from storage.
+
+    Works across both SQLite and JSON backends. Preserves the last player record.
+
+    Args:
+        path: Optional custom path to scores storage.
+
+    Returns:
+        The number of score records removed.
+    """
+    scores = load_scores(path)
+    count = len(scores)
+
+    if is_sqlite_enabled():
+        db_path = _sqlite_target(path)
+        if db_path.exists():
+            with sqlite3.connect(db_path) as conn:
+                conn.execute("DELETE FROM scores")
+                conn.commit()
+
+    target = path or SCORES_PATH
+    if target.exists():
+        with open(target, "w", encoding="utf-8") as f:
+            json.dump([], f)
+
+    return count

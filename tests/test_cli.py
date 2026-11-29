@@ -55,3 +55,9 @@ def test_cli_play_unknown_game():
     proc = run_cli("--play", "nonexistentgame99")
     assert proc.returncode == 1
     assert "not found" in proc.stderr.lower()
+
+
+def test_cli_clear_scores_flag():
+    proc = run_cli("--clear-scores", "--yes")
+    assert proc.returncode == 0
+    assert "cleared" in proc.stdout.lower()
