@@ -19,6 +19,7 @@ Options:
                         Display the top high scores table and exit
   --export-csv <file>   Export all saved scores to a CSV file and exit
   --export-json <file>  Export all saved scores to a JSON file and exit
+  --clear-scores [-y]   Clear all recorded scores from storage and exit
 """
     print(help_text.strip())
 
@@ -67,6 +68,26 @@ if __name__ == "__main__":
             sys.exit(0)
         print("Error: --export-json requires an output file path.", file=sys.stderr)
         sys.exit(1)
+
+    if "--clear-scores" in sys.argv:
+        auto_yes = "--yes" in sys.argv or "-y" in sys.argv
+        confirmed = False
+        if auto_yes:
+            confirmed = True
+        else:
+            try:
+                ans = input("Are you sure you want to clear all high scores? (y/N): ")
+                confirmed = ans.strip().lower() in ("y", "yes")
+            except (KeyboardInterrupt, EOFError):
+                confirmed = False
+
+        if confirmed:
+            removed = scoreboard.clear_scores()
+            print(f"Cleared {removed} score records.")
+            sys.exit(0)
+        else:
+            print("Scoreboard reset cancelled.")
+            sys.exit(0)
 
     if "--play" in sys.argv:
         from arcade.main import GAMES, run_game
