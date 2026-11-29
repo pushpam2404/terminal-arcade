@@ -96,7 +96,8 @@ def show_menu(scores_path: Path | None = None) -> None:
         scores_path: Optional custom path to scores storage. Defaults to None.
     """
     print(art.fit(art.ARCADE_BANNER, fallback_title="Terminal Arcade").strip("\r\n"))
-    print(art.dim(f"  v{__version__}  ·  github-community-gitam"))
+    if len(GAMES) <= 10:
+        print(art.dim(f"  v{__version__}  ·  github-community-gitam"))
 
     for number, game in enumerate(GAMES, start=1):
         print(f"  {number}. {art.bold(game.NAME)} - {art.dim(game.DESCRIPTION)}")
