@@ -20,6 +20,8 @@ Options:
   --export-csv <file>   Export all saved scores to a CSV file and exit
   --export-json <file>  Export all saved scores to a JSON file and exit
   --clear-scores [-y]   Clear all recorded scores from storage and exit
+  --stats [game]        Display game statistics and exit
+  --recent [count]      Display most recent games and exit
 """
     print(help_text.strip())
 
@@ -88,6 +90,44 @@ if __name__ == "__main__":
         else:
             print("Scoreboard reset cancelled.")
             sys.exit(0)
+
+    if "--stats" in sys.argv:
+        from arcade.main import GAMES
+
+        idx = sys.argv.index("--stats")
+        target_game = None
+        if idx + 1 < len(sys.argv) and not sys.argv[idx + 1].startswith("-"):
+            target_game = sys.argv[idx + 1]
+
+        if target_game:
+            stats = scoreboard.stats_for(target_game)
+            print(f"Statistics for '{target_game}':")
+            print(f"  Games played:  {stats['games_played']}")
+            print(f"  Best score:    {stats['best_score']}")
+            print(f"  Average score: {stats['average_score']}")
+            print(f"  Last played:   {stats['last_played']}")
+        else:
+            print("Per-Game Statistics Summary:\n")
+            for g in GAMES:
+                stats = scoreboard.stats_for(g.NAME)
+                print(
+                    f"  {g.NAME:<20} - Played: {stats['games_played']:2d} | "
+                    f"Best: {str(stats['best_score']):<4} | Avg: {str(stats['average_score']):<5}"
+                )
+        sys.exit(0)
+
+    if "--recent" in sys.argv:
+        idx = sys.argv.index("--recent")
+        limit = 5
+        if idx + 1 < len(sys.argv) and sys.argv[idx + 1].isdigit():
+            limit = int(sys.argv[idx + 1])
+        recents = scoreboard.recent_scores(limit=limit)
+        if not recents:
+            print("No games recorded yet.")
+        else:
+            print(f"Recent Games (last {len(recents)}):\n")
+            print(scoreboard.format_scoreboard(recents))
+        sys.exit(0)
 
     if "--play" in sys.argv:
         from arcade.main import GAMES, run_game
