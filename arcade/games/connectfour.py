@@ -222,7 +222,7 @@ def format_board(board: list[list[str]]) -> str:
         Formatted multi-line string ready for display.
     """
     lines: list[str] = []
-    lines.append("  ┌───┬───┬───┬───┬───┬───┬───┐")
+    lines.append("  +---+---+---+---+---+---+---+")
     for r, row in enumerate(board):
         cells: list[str] = []
         for cell in row:
@@ -232,10 +232,10 @@ def format_board(board: list[list[str]]) -> str:
                 cells.append(art.yellow(art.bold(f" {cell} ")))
             else:
                 cells.append("   ")
-        lines.append("  │" + "│".join(cells) + "│")
+        lines.append("  |" + "|".join(cells) + "|")
         if r < ROWS - 1:
-            lines.append("  ├───┼───┼───┼───┼───┼───┼───┤")
-    lines.append("  └───┴───┴───┴───┴───┴───┴───┘")
+            lines.append("  +---+---+---+---+---+---+---+")
+    lines.append("  +---+---+---+---+---+---+---+")
     lines.append("    1   2   3   4   5   6   7  ")
     return "\n".join(lines)
 
