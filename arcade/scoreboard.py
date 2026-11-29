@@ -6,6 +6,7 @@ closing the terminal. The file is created the first time a score is saved.
 
 from __future__ import annotations
 
+import csv
 import json
 import math
 import os
@@ -510,3 +511,56 @@ def format_scoreboard(
             lines.append(f"  {i}  {player}  {game:<14}  {score:>5}")
 
     return "\n".join(lines)
+
+
+def export_scores_csv(target_path: Path | str, scores_path: Path | None = None) -> int:
+    """Export all high scores into a standard CSV file.
+
+    Args:
+        target_path: File system destination for the CSV file.
+        scores_path: Optional custom path to scores storage.
+
+    Returns:
+        Number of score records exported.
+    """
+    scores = top_scores(limit=None, path=scores_path)
+    dest = Path(target_path)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+
+    with open(dest, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["Rank", "Player", "Game", "Score", "Date"])
+        for rank, entry in enumerate(scores, start=1):
+            writer.writerow([
+                rank,
+                entry.get("player", ""),
+                entry.get("game", ""),
+                entry.get("score", 0),
+                entry.get("date", ""),
+            ])
+    return len(scores)
+
+
+def export_scores_json(target_path: Path | str, scores_path: Path | None = None) -> int:
+    """Export high scores and summary metadata into a formatted JSON file.
+
+    Args:
+        target_path: File system destination for the JSON export.
+        scores_path: Optional custom path to scores storage.
+
+    Returns:
+        Number of score records exported.
+    """
+    scores = top_scores(limit=None, path=scores_path)
+    dest = Path(target_path)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+
+    payload = {
+        "exported_at": datetime.now().isoformat(),
+        "total_records": len(scores),
+        "scores": scores,
+    }
+
+    with open(dest, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2)
+    return len(scores)
